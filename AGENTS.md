@@ -12,3 +12,11 @@ This repository is a **standalone JackTrip-to-AROS porting laboratory**, not a T
 8. No unverified performance, AROS compatibility or feature claims. A document-only change is not a port.
 9. Keep work focused and incremental. Do not create branches unless explicitly requested; propose changes on main when authorized.
 10. AROS upstream fixes should be justified by independently reproducible platform deficiencies, not port-specific assumptions.
+
+## Endianness independence (required)
+
+Follow the [shared endianness policy](https://github.com/JJDSNT/aros-sdk/blob/main/POLICY.md#7-endianness-independence). Design portable code for both little-endian and big-endian targets; never implicitly depend on host byte order. Use explicit format/protocol conversions at binary boundaries, preserving existing native ABI semantics. Do not infer big-endian runtime qualification from cross-compilation or host tests.
+
+Use the existing audit/portability workstream; do not create a duplicate audit. Keep unqualified targets explicitly pending.
+
+Audit focus: reuse and finish docs/PORTABILITY_AUDIT.md and docs/ROADMAP.md; focus on packet header serialization, audio sample formats, hub handshake and known open wire-layout risks. Record exact revisions, configurations, findings, corrective actions, byte-vector/interoperability tests and actual LE/BE qualification or blockers. Preserve approved priorities and Express scope.
